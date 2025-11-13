@@ -194,8 +194,8 @@ int kvm_riscv_gstage_set_pte(struct kvm_gstage *gstage,
 		ptep = &next_ptep[gstage_pte_index(gstage, map->addr, current_level)];
 	}
 
-	if (pte_val(*ptep) != pte_val(map->pte)) {
-		bool was_invalid = !pte_val(*ptep);
+	if (pte_val(ptep_get(ptep)) != pte_val(map->pte)) {
+		bool was_invalid = !pte_val(ptep_get(ptep));
 		set_pte(ptep, map->pte);
 		if (gstage_pte_leaf(map->pte) &&
 		    !(was_invalid && riscv_has_extension_unlikely(RISCV_ISA_EXT_SVVPTC)))
