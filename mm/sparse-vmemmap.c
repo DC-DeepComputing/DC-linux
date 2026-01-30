@@ -190,7 +190,7 @@ static __meminit pte_t *vmemmap_pmd_populate(pmd_t *pmd, unsigned long addr, int
 	if (slab_is_available())
 		return pte_alloc_kernel(pmd, addr);
 
-	if (pmd_none(*pmd)) {
+	if (pmd_none(pmdp_get(pmd))) {
 		pte_t *pte = vmemmap_pgtable_alloc(node);
 
 		kernel_pte_init(pte);
@@ -202,7 +202,7 @@ static __meminit pte_t *vmemmap_pmd_populate(pmd_t *pmd, unsigned long addr, int
 
 static __meminit pmd_t *vmemmap_pud_populate(pud_t *pud, unsigned long addr, int node)
 {
-	if (pud_none(*pud)) {
+	if (pud_none(pudp_get(pud))) {
 		pmd_t *pmd;
 
 		if (slab_is_available()) {
@@ -223,7 +223,7 @@ static __meminit pmd_t *vmemmap_pud_populate(pud_t *pud, unsigned long addr, int
 
 static __meminit pud_t *vmemmap_p4d_populate(p4d_t *p4d, unsigned long addr, int node)
 {
-	if (p4d_none(*p4d)) {
+	if (p4d_none(p4dp_get(p4d))) {
 		pud_t *pud;
 
 		if (slab_is_available()) {
@@ -244,7 +244,7 @@ static __meminit pud_t *vmemmap_p4d_populate(p4d_t *p4d, unsigned long addr, int
 
 static __meminit p4d_t *vmemmap_pgd_populate(pgd_t *pgd, unsigned long addr, int node)
 {
-	if (pgd_none(*pgd)) {
+	if (pgd_none(pgdp_get(pgd))) {
 		p4d_t *p4d;
 
 		if (slab_is_available()) {

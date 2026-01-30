@@ -500,7 +500,7 @@ again:
 				pages = -ENOMEM;
 				break;
 			}
-		} else if (pmd_none(*pmd)) {
+		} else if (pmd_none(pmdp_get(pmd))) {
 			goto next;
 		}
 
