@@ -112,3 +112,7 @@
 &usb3b_u2phy {
 	status = "okay";
 };
+
+&ufshc {
+	status = "okay";
+};
