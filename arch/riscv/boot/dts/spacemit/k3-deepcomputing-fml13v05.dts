@@ -288,7 +288,6 @@
 	hub@1 {
 		compatible = "usb5e3,608";
 		reg = <1>;
-		vdd-supply = <&reg_aux_vcc3v3>;
 	};
 };
 
