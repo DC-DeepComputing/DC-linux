@@ -708,8 +708,13 @@ pvr_fence_create(struct pvr_fence_context *fctx,
 	memset(&pvr_fence->cb, 0, sizeof(pvr_fence->cb));
 	pvr_fence->fence = &pvr_fence->base;
 
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0))
+	dma_fence_init(&pvr_fence->base, &pvr_fence_ops, &fctx->lock,
+		       fctx->fence_context, seqno, 0);
+#else
 	dma_fence_init(&pvr_fence->base, &pvr_fence_ops, &fctx->lock,
 		       fctx->fence_context, seqno);
+#endif
 
 	spin_lock_irqsave(&fctx->list_lock, flags);
 	list_add_tail(&pvr_fence->fence_head, &fctx->fence_list);
@@ -955,8 +960,13 @@ pvr_fence_create_from_fence(struct pvr_fence_context *fctx,
 	 * We use the base fence to refcount the PVR fence and to do the
 	 * necessary clean up once the refcount drops to 0.
 	 */
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0))
+	dma_fence_init(&pvr_fence->base, &pvr_fence_foreign_ops, &fctx->lock,
+		       fctx->fence_context, seqno, 0);
+#else
 	dma_fence_init(&pvr_fence->base, &pvr_fence_foreign_ops, &fctx->lock,
 		       fctx->fence_context, seqno);
+#endif
 
 	/*
 	 * Take an extra reference on the base fence that gets dropped when the

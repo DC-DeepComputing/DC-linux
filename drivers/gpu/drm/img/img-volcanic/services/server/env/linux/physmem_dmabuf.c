@@ -1061,7 +1061,10 @@ static inline PVRSRV_ERROR _pvr_dma_buf_map_attachment(struct dma_buf_attachment
 {
 	PVRSRV_ERROR eError = PVRSRV_OK;
 
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 2, 0))
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0))
+	/* DMA buf reservation locks will be taken internally */
+	*ppsTable = dma_buf_map_sgt_unlocked(psAttachment, eDirection);
+#elif (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 2, 0))
 	/* DMA buf reservation locks will be taken internally */
 	*ppsTable = dma_buf_map_attachment_unlocked(psAttachment, eDirection);
 #else
@@ -1086,7 +1089,10 @@ static inline void _pvr_dma_buf_unmap_attachment(struct dma_buf_attachment *psAt
                                                  struct sg_table *psTable,
                                                  enum dma_data_direction eDirection)
 {
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 2, 0))
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0))
+	/* DMA buf reservation locks will be taken internally */
+	dma_buf_unmap_sgt_unlocked(psAttachment, psTable, eDirection);
+#elif (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 2, 0))
 	/* DMA buf reservation locks will be taken internally */
 	dma_buf_unmap_attachment_unlocked(psAttachment, psTable, eDirection);
 #else
