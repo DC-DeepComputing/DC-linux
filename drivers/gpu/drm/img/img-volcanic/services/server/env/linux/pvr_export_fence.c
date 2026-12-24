@@ -353,8 +353,13 @@ pvr_exp_fence_create(struct pvr_exp_fence_context *fence_context, int fd, u64 *s
 
 	pvr_exp_fence->fence = &pvr_exp_fence->base;
 
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0))
+	dma_fence_init(&pvr_exp_fence->base, &pvr_exp_fence_ops,
+		       &pvr_exp_fence->lock, pfence_context->context, seqno, 0);
+#else
 	dma_fence_init(&pvr_exp_fence->base, &pvr_exp_fence_ops,
 		       &pvr_exp_fence->lock, pfence_context->context, seqno);
+#endif
 
 	atomic_inc(&pfence_context->fence_count);
 

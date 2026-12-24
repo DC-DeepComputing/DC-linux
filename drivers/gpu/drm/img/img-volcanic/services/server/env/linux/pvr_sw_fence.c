@@ -188,8 +188,13 @@ pvr_sw_fence_create(struct pvr_sw_fence_context *fence_context)
 	pvr_sw_fence->fence_context = fence_context;
 
 	seqno = pvr_sw_fence_context_seqno_next(fence_context);
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0))
+	dma_fence_init(&pvr_sw_fence->base, &pvr_sw_fence_ops,
+		       &pvr_sw_fence->lock, fence_context->context, seqno, 0);
+#else
 	dma_fence_init(&pvr_sw_fence->base, &pvr_sw_fence_ops,
 		       &pvr_sw_fence->lock, fence_context->context, seqno);
+#endif
 
 	atomic_inc(&fence_context->fence_count);
 	kref_get(&fence_context->kref);

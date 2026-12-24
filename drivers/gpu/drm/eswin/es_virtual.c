@@ -1244,7 +1244,7 @@ static const struct drm_connector_funcs vd_connector_funcs = {
 	.detect = vd_connector_detect,
 	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
 	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
-	.reset = drm_atomic_helper_connector_reset,
+	.atomic_create_state = drm_atomic_helper_connector_create_state,
 	.debugfs_init = vd_connector_debugfs_init,
 };
 static int vd_bind(struct device *dev, struct device *master, void *data)
