@@ -308,24 +308,24 @@ int hmp_set_ai_thread(pid_t pid)
 }
 EXPORT_SYMBOL_GPL(hmp_set_ai_thread);
 
-static ssize_t proc_set_thread_type(struct file *file, const char __user *buf,
+static ssize_t proc_set_thread_type(struct file *file, char *buf,
 				    size_t count, loff_t *ppos)
 {
 	pid_t pid;
 	int ret = 0;
 
-	if (kstrtoint_from_user(buf, count, 10, &pid))
+	if (kstrtoint(buf, 10, &pid))
 		return -EINVAL;
 
 	if (pid < 0)
-        return -EINVAL;
+		return -EINVAL;
 
 	ret = hmp_set_ai_thread(pid);
 	return ret == 0 ? count : ret;
 }
 
 static const struct proc_ops thread_type_proc_ops = {
-	.proc_write = proc_set_thread_type,
+	.proc_write_buf = proc_set_thread_type,
 };
 
 
